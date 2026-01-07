@@ -53,7 +53,7 @@ class LinkedList
     @tail.value
   end
 
-  def at(index) # return the value of the node at the given index. If there’s no node at the given index, it should return nil.
+  def value_at(index) # return the value of the node at the given index. If there’s no node at the given index, it should return nil.
     return nil if @head.nil? || index > ( size - 1 )
     return @head.value if index == 0
     node = @head
@@ -61,6 +61,16 @@ class LinkedList
       node = node.next_node
     end
     node.value
+  end
+
+  def node_at(index) # return the value of the node at the given index. If there’s no node at the given index, it should return nil.
+    return nil if @head.nil? || index > ( size - 1 )
+    return @head.value if index == 0
+    node = @head
+    index.times do
+      node = node.next_node
+    end
+    node
   end
 
   def pop # remove the head node from the list and return that node’s value. If called on an empty list, it should just return nil.
@@ -104,11 +114,25 @@ class LinkedList
   end
 
   def insert_at(index, *values) # insert new nodes with the given values at the given index
+    raise IndexError if index < 0 || index >= size
 
+    current_node = node_at(index)
+    prev_node = (index == 0)? nil : node_at(index-1)
+    values.each do |val|
+      new_node = Node.new(val,nil)
+      prev_node.next_node = new_node unless prev_node.nil?
+      prev_node = new_node
+    end
+    prev_node.next_node = current_node
   end
 
   def remove_at(index) # removes the node at the given index. If the given index is out of bounds (below 0 or greater than or equal to the list’s size), raise an IndexError.
+    raise IndexError if index < 0 || index >= size
+    pop if index == 0 #remove first node
 
+    prev_node = node_at(index - 1)
+    next_node = (index == size - 1) ? nil : node_at(index+1)
+    prev_node.next_node = next_node
   end
 
 end

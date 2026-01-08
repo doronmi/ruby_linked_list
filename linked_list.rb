@@ -128,11 +128,14 @@ class LinkedList
 
   def remove_at(index) # removes the node at the given index. If the given index is out of bounds (below 0 or greater than or equal to the list’s size), raise an IndexError.
     raise IndexError if index < 0 || index >= size
-    pop if index == 0 #remove first node
 
-    prev_node = node_at(index - 1)
-    next_node = (index == size - 1) ? nil : node_at(index+1)
-    prev_node.next_node = next_node
+    if index.zero? # remove first node
+      pop
+    else
+      prev_node = node_at(index - 1)
+      next_node = index == size - 1 ? nil : node_at(index + 1)
+      prev_node.next_node = next_node
+    end
   end
 
 end
